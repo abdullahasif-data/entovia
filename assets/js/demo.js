@@ -1,4 +1,5 @@
 "use strict";
+const SV = "?v=2"; // bump when sample files change: old copies stay in browser caches for 30 days
 const GENUS = ["Aedes", "Anopheles", "Culex"];
 const SITE_NAMES = ["tire", "bottle", "pot", "drain", "coconut", "water"];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -310,7 +311,7 @@ function clearPressed(root) { root.querySelectorAll("[aria-pressed]").forEach(b 
 async function runSample(btn, s, run, ev) {
   clearPressed(btn.parentElement); btn.setAttribute("aria-pressed", "true");
   if (ev && ev.isTrusted && matchMedia("(max-width: 820px)").matches) btn.closest(".grid").querySelector(".bench").scrollIntoView({ behavior: "smooth", block: "start" });
-  const r = await fetch("samples/" + s.file); run(await r.blob(), s);
+  const r = await fetch("samples/" + s.file + SV); run(await r.blob(), s);
 }
 function thumbs(listId, items, run) {
   const box = $(listId);
@@ -318,7 +319,7 @@ function thumbs(listId, items, run) {
     const b = document.createElement("button");
     b.className = "thumb"; b.type = "button"; b.setAttribute("aria-pressed", "false");
     const short = s.truth.replace(/ \(.*\)$/, "").replace(/^(\d+) by hand count$/, (m, n) => n + (n === "1" ? " mosquito" : " mosquitoes"));
-    b.innerHTML = `<img src="samples/${s.file}" alt="${esc(s.truth)}" loading="lazy"><span>${esc(short)}</span>`;
+    b.innerHTML = `<img src="samples/${s.file}${SV}" alt="${esc(s.truth)}" loading="lazy"><span>${esc(short)}</span>`;
     b.title = `${s.truth}. ${s.credit}`;
     b.addEventListener("click", e => runSample(b, s, run, e));
     box.appendChild(b);
@@ -340,7 +341,7 @@ async function init() {
   ort.env.wasm.numThreads = 1;
   ort.env.wasm.wasmPaths = { "ort-wasm-simd.wasm": new URL("vendor/ort/ort-wasm-simd.wasm", document.baseURI).href };
   setStatus("Downloading models…", 0);
-  SAMPLES = await (await fetch("samples/samples.json")).json();
+  SAMPLES = await (await fetch("samples/samples.json" + SV)).json();
   thumbs("photoThumbs", SAMPLES.photo, runPhoto);
   thumbs("siteThumbs", SAMPLES.breeding, runSite);
   const list = $("clipList");
