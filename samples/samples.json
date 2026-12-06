@@ -1,0 +1,128 @@
+{
+ "photo": [
+  {
+   "file": "field_396446731_727038187.jpg",
+   "truth": "Aedes (Aedes japonicus)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) Central Mass. Mosquito Control Project, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_399480166_732933265.jpg",
+   "truth": "Aedes (Aedes albopictus)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) Magdalena Gaitzenauer, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_155192634_268230208.jpg",
+   "truth": "Anopheles (Anopheles punctipennis)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) Tim, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_233182576_414376652.jpg",
+   "truth": "Anopheles (Anopheles punctipennis)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) bgrunniens, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_416326332_766716512.jpg",
+   "truth": "Culex (Culex quinquefasciatus)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) Judith Songlhou, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_145489766_249915375.jpg",
+   "truth": "Culex (Culex pipiens pallens)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) onidiras-iNaturalist, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "count_mf_004.jpg",
+   "truth": "7 by hand count",
+   "set": "Detector count test",
+   "credit": "MosquitoFusion (Kaggle, MIT/CC BY)"
+  },
+  {
+   "file": "count_mf_051.jpg",
+   "truth": "1 by hand count",
+   "set": "Detector count test",
+   "credit": "MosquitoFusion (Kaggle, MIT/CC BY)"
+  },
+  {
+   "file": "count_mam_train_08895.jpg",
+   "truth": "2 by hand count",
+   "set": "Detector count test",
+   "credit": "Detector crowded-photo test set (MAM)"
+  },
+  {
+   "file": "count_mam_train_09527.jpg",
+   "truth": "5 by hand count",
+   "set": "Detector count test",
+   "credit": "Detector crowded-photo test set (MAM)"
+  }
+ ],
+ "breeding": [
+  {
+   "file": "site_vistext_00185.jpg",
+   "truth": "1 bottle, 2 pot",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00707.jpg",
+   "truth": "1 coconut",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00850.jpg",
+   "truth": "1 drain",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00843.jpg",
+   "truth": "2 drain",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  }
+ ],
+ "audio": [
+  {
+   "file": "wing_aedes_brazil_phone.wav",
+   "truth": "Aedes",
+   "set": "Audio test, seen setup (brazil_phone)",
+   "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
+  },
+  {
+   "file": "wing_anopheles_thai_field_mic.wav",
+   "truth": "Anopheles",
+   "set": "Audio test, seen setup (thai_field_mic)",
+   "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
+  },
+  {
+   "file": "wing_culex_ifakara_field_mic.wav",
+   "truth": "Culex",
+   "set": "Audio test, seen setup (ifakara_field_mic)",
+   "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
+  },
+  {
+   "file": "wing_none_thai_field_mic.wav",
+   "truth": "no mosquito (background)",
+   "set": "Audio test, seen setup (thai_field_mic)",
+   "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
+  },
+  {
+   "file": "wing_aedes_abuzz_phone.wav",
+   "truth": "Aedes aegypti",
+   "set": "Unseen phone (Abuzz, never in training)",
+   "credit": "Abuzz, Mukundarajan et al. (CC0)"
+  },
+  {
+   "file": "noise_engine_esc50.wav",
+   "truth": "no mosquito (engine noise)",
+   "set": "ESC-50 everyday sounds, test fold",
+   "credit": "ESC-50, K. Piczak (CC BY-NC 3.0)"
+  }
+ ]
+}

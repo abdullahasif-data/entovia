@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENTOVIA AI</title>
+<meta name="description" content="ENTOVIA AI identifies Aedes, Anopheles and Culex mosquitoes from photos and wingbeat sound, counts them and finds breeding sites. Final Year Project, COMSATS University Islamabad, Lahore.">
+<meta property="og:title" content="ENTOVIA AI">
+<meta property="og:description" content="Mosquito genus, count and breeding sites from a photo or the sound of wings. Runs offline in the browser.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="ENTOVIA AI home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 7v4M13 15v4M7 13h4M15 13h4" stroke="var(--aedes)" stroke-width="2" stroke-linecap="round"/></svg>
+      ENTOVIA AI
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="#modules">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#team">Team</a>
+      <a class="btn primary" href="demo.html">Live demo</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Final Year Project · COMSATS University Islamabad, Lahore</p>
+        <h1>Which mosquito is it, how many are there, and where do they breed?</h1>
+        <p class="lede">ENTOVIA AI tells Aedes, Anopheles and Culex apart from a photo or the sound of their wings, counts every mosquito in the picture, and spots the containers where they lay eggs. The models are small enough to run on a phone, with no internet connection.</p>
+        <div class="actions">
+          <a class="btn primary" href="demo.html">Try it on test photos</a>
+          <a class="btn ghost" href="#results">See the measured results</a>
+        </div>
+        <div class="meta"><span>4 models · about 52 MB</span><span>runs in the browser</span><span>no photo leaves the device</span></div>
+      </div>
+      <figure class="specimen">
+        <svg viewBox="120 0 340 560" role="img" aria-label="Photo of mosquitoes on a wall with eight detection boxes: six Culex and two Aedes">
+          <image href="samples/count_mf_004.jpg" x="0" y="0" width="640" height="640"/>
+          <g fill="none" stroke-width="2.2" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">
+            <g stroke="var(--culex)"><rect x="354.2" y="393.5" width="27.6" height="45.4"/><rect x="179.3" y="497.3" width="26.4" height="39.7"/><rect x="368.6" y="40.8" width="22.3" height="43.2"/><rect x="215.8" y="335.4" width="34.4" height="26.4"/><rect x="303.2" y="464.9" width="21.2" height="23.7"/><rect x="238.5" y="338.2" width="23.3" height="23.5"/></g>
+            <g stroke="var(--aedes)"><rect x="334.1" y="138.9" width="29.7" height="29.6"/><rect x="313" y="112.2" width="24.9" height="35.1"/></g>
+            <g stroke="rgba(0,0,0,.78)" stroke-width="3" style="paint-order: stroke" font-weight="600"><text x="384" y="420" fill="var(--culex)">Culex 92%</text><text x="208" y="520" fill="var(--culex)">Culex 81%</text><text x="394" y="64" fill="var(--culex)">Culex 93%</text><text x="327" y="481" fill="var(--culex)">Culex 76%</text><text x="168" y="330" fill="var(--culex)">Culex 90%</text><text x="366" y="160" fill="var(--aedes)">Aedes 55%</text><text x="262" y="108" fill="var(--aedes)">Aedes 57%</text></g>
+          </g>
+        </svg>
+        <figcaption><b>8 found: 6 Culex, 2 Aedes</b><span>Real model output on a test photo. A person counted 7.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Why the genus matters</p>
+        <h2>Three genera, three different diseases, three different responses.</h2>
+        <p>Dengue outbreaks return to Lahore most years. Knowing which mosquito is present tells a health worker what to spray, where to look for larvae and which disease to watch for.</p>
+      </header>
+      <div class="genera">
+        <article class="genus" style="--c: var(--aedes)"><h3>Aedes</h3><p>Bites by day. Breeds in small clean water: tyres, pots, bottles, coconut shells.</p><p class="dz">dengue · chikungunya · Zika</p></article>
+        <article class="genus" style="--c: var(--anopheles)"><h3>Anopheles</h3><p>Bites at night. Rests with its body at an angle to the wall.</p><p class="dz">malaria</p></article>
+        <article class="genus" style="--c: var(--culex)"><h3>Culex</h3><p>Bites at night. Breeds in dirty standing water and drains.</p><p class="dz">West Nile virus · filariasis</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="modules">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">What it does</p>
+        <h2>Four models, each tested on data it never saw during training.</h2>
+      </header>
+      <div class="modules">
+        <article class="module"><h3>Genus from a photo</h3><p>A MobileViT-S classifier names the genus and says how sure it is. Below 50% it answers "unsure".</p><div class="stat">88.7%<small>accuracy on 381 field photos by photographers it never saw</small></div><a href="demo.html#photo">Try it</a></article>
+        <article class="module"><h3>Find and count</h3><p>A YOLOv8 detector draws a box around each mosquito, then each box is classified on its own.</p><div class="stat">0.973<small>AP50 on single-mosquito test photos</small></div><a href="demo.html#photo">Try it</a></article>
+        <article class="module"><h3>Breeding sites</h3><p>A second detector finds tyres, bottles, pots, drains, coconut shells and standing water.</p><div class="stat">0.804<small>container mAP50 on unseen places (target 0.70)</small></div><a href="demo.html#sites">Try it</a></article>
+        <article class="module"><h3>Wingbeat sound</h3><p>A small CNN listens in 2-second windows, says whether a mosquito is there, and guesses the genus.</p><div class="stat">95.6%<small>of mosquito sound detected on phones it never heard</small></div><a href="demo.html#sound">Try it</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">How it works</p>
+        <h2>From a photo to a count per genus.</h2>
+      </header>
+      <ol class="pipeline">
+        <li><b>Photo in</b><span>Any phone photo. EXIF rotation is fixed first.</span></li>
+        <li><b>Detect</b><span>YOLOv8 at 960 px finds every mosquito; boxes under 0.30 are dropped.</span></li>
+        <li><b>Crop</b><span>A square crop around each box, with 15% margin.</span></li>
+        <li><b>Classify</b><span>MobileViT-S at 224 px, temperature-calibrated so its confidence matches how often it is right (calibration error 0.046).</span></li>
+        <li><b>Count</b><span>Boxes per genus, plus a genus for the whole photo.</span></li>
+      </ol>
+      <p class="side-note">Sound follows its own path: resample to 8 kHz, cut 2-second windows, score each one, then average the windows that contain a mosquito. When a photo and a recording of the same insect are both available, the photo decides and the sound adds a small weight (0.25), because sound genus fails on new microphones.</p>
+    </div>
+  </section>
+
+  <section class="block" id="results">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Measured results</p>
+        <h2>Against the targets in the approved proposal.</h2>
+        <p>Every number comes from a held-out test set, split by photographer, scene or recording so no near-copy of a test item was seen in training. Brackets are 95% confidence intervals.</p>
+      </header>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Goal</th><th>Target</th><th>Measured</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Genus from a photo<small>381 field photos, unseen photographers</small></td><td>≥ 80%</td><td class="num">88.7% (84.8–92.4)</td><td><span class="pill met">Met</span></td></tr>
+            <tr><td>Fair in poor light<small>gap between darkest and brightest photos</small></td><td>≤ 15 points</td><td class="num">8.2 points</td><td><span class="pill met">Met</span></td></tr>
+            <tr><td>Breeding containers<small>unseen scenes</small></td><td>mAP50 0.70</td><td class="num">0.804 (0.751–0.878)</td><td><span class="pill met">Met</span></td></tr>
+            <tr><td>Standing water<small>same test, hardest class</small></td><td>mAP50 0.70</td><td class="num">0.634 (0.544–0.716)</td><td><span class="pill part">Below</span></td></tr>
+            <tr><td>Photo + sound fusion<small>simulated pairs, known recording setup</small></td><td>+5 F1 points</td><td class="num">+6.7 (3.6–9.9)</td><td><span class="pill part">Known setups only</span></td></tr>
+            <tr><td>Count mosquitoes<small>single-mosquito photos / crowded photos</small></td><td>added goal</td><td class="num">96.5% exact · 92 of 104 · 115 of 163</td><td><span class="pill part">Undercounts crowds</span></td></tr>
+            <tr><td>Hear mosquitoes in noise<small>traffic at equal loudness; false alarms on everyday sounds</small></td><td>no number set</td><td class="num">97.7% heard · 14% false alarms</td><td><span class="pill open">Target to agree</span></td></tr>
+            <tr><td>Genus from sound<small>known recording setups / new phones (chance 0.333)</small></td><td>no number set</td><td class="num">0.889 / 0.584</td><td><span class="pill part">Known setups only</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limits">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Known limits</p>
+        <h2>What it does not do well yet.</h2>
+      </header>
+      <ul class="limits">
+        <li><b>Sound genus does not travel.</b> On phones never heard in training it is barely better than a guess, so the app trusts the photo.</li>
+        <li><b>Crowds are undercounted.</b> Overlapping mosquitoes merge into one box; on dense trap photos the count is low.</li>
+        <li><b>The detector misses some single photos.</b> It finds no box on about 1 field photo in 7, so the whole-photo genus is always shown too.</li>
+        <li><b>Fusion was tested on simulated pairs.</b> No public set has a photo and a recording of the same insect.</li>
+        <li><b>New kinds of scene are hard.</b> Breeding-site mAP drops to 0.279 on an outside dataset.</li>
+        <li><b>No local data yet.</b> The team could not collect photos or recordings; every test set comes from public sources.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="team">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Team</p>
+        <h2>BS Computer Science, session 2023–2027.</h2>
+      </header>
+      <div class="team">
+        <div class="person"><b>Abdul Hannan</b><span>Vision models, security</span></div>
+        <div class="person"><b>Abdullah Asif</b><span>Audio, fusion, fairness</span></div>
+        <div class="person"><b>M. Hamza Zahid</b><span>Mobile app, messaging, maps</span></div>
+        <div class="person lead"><b>Amaid Zia</b><span>Supervisor</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4>ENTOVIA AI</h4>
+      <p>Final Year Project (part 1), Department of Computer Science, COMSATS University Islamabad, Lahore campus. For research and teaching; not a medical or public-health service.</p>
+    </div>
+    <div>
+      <h4>Data and software</h4>
+      <ul>
+        <li>Photos: iNaturalist observers (CC BY / CC BY-NC), MosquitoFusion, MOSAIC (CC BY 4.0). Breeding sites: VisText-Mosquito (CC BY 4.0).</li>
+        <li>Sound: HumBugDB and BioDCASE 2026 (CC BY 4.0), Abuzz (CC0), ESC-50 (CC BY-NC 3.0).</li>
+        <li>Detectors: Ultralytics YOLOv8 (AGPL-3.0). Browser engine: ONNX Runtime Web (MIT).</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live demo · ENTOVIA AI</title>
+<meta name="description" content="Run the ENTOVIA AI mosquito, breeding-site and wingbeat models in your browser on test samples or your own files.">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="ENTOVIA AI home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 7v4M13 15v4M7 13h4M15 13h4" stroke="var(--aedes)" stroke-width="2" stroke-linecap="round"/></svg>
+      ENTOVIA AI
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="./#modules">What it does</a>
+      <a href="./#how">How it works</a>
+      <a href="./#results">Results</a>
+      <a href="./#team">Team</a>
+      <a class="btn primary" href="demo.html" aria-current="page">Live demo</a>
+    </nav>
+  </div>
+</div>
+
+<div class="demo-head">
+  <div class="wrap">
+    <div>
+      <h1 style="font-size:clamp(30px,4vw,44px)">Live demo</h1>
+      <p>The models run inside this browser tab. Pick a test sample or choose your own file; nothing is uploaded. The first run downloads about 52 MB once.</p>
+    </div>
+    <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Loading the AI engine…</span><span class="bar"><i id="statusBar"></i></span></div>
+  </div>
+</div>
+
+<main class="wrap demo-main">
+  <nav class="tabs" aria-label="Demo">
+    <a href="#photo" data-tab="photo">Mosquito photo</a>
+    <a href="#sites" data-tab="sites">Breeding sites</a>
+    <a href="#sound" data-tab="sound">Wingbeat sound</a>
+  </nav>
+
+  <section data-panel="photo" aria-label="Mosquito photo">
+    <div class="grid">
+      <div class="tray">
+        <h3>Test photos (never used in training)</h3>
+        <div class="thumbs" id="photoThumbs"></div>
+        <label class="drop" id="photoDrop" for="photoFile"><strong>Choose a photo</strong>or drop it here (JPG, PNG)<input type="file" id="photoFile" accept="image/*"></label>
+      </div>
+      <div class="bench">
+        <div class="stage"><canvas id="photoCanvas" width="640" height="420" aria-label="Photo with detected mosquitoes"></canvas><div class="busy" id="photoBusy" hidden>Working…</div></div>
+        <div id="photoOut" class="muted">Pick a photo to start.</div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>88.7%</b>genus accuracy on 381 field photos from unseen photographers (95% CI 84.8–92.4)</div>
+      <div class="fact"><b>0.973</b>detector AP50 on single-mosquito test photos; crowded photos: 92 of 104 and 115 of 163 counted</div>
+      <div class="fact"><b>84.8%</b>of those 381 field photos get at least one box from the detector, so whole-photo genus is shown too</div>
+    </div>
+  </section>
+
+  <section data-panel="sites" aria-label="Breeding sites" hidden>
+    <div class="grid">
+      <div class="tray">
+        <h3>Test scenes (unseen places)</h3>
+        <div class="thumbs" id="siteThumbs"></div>
+        <label class="drop" id="siteDrop" for="siteFile"><strong>Choose a photo</strong>or drop it here<input type="file" id="siteFile" accept="image/*"></label>
+      </div>
+      <div class="bench">
+        <div class="stage"><canvas id="siteCanvas" width="640" height="420" aria-label="Scene with detected breeding sites"></canvas><div class="busy" id="siteBusy" hidden>Working…</div></div>
+        <div id="siteOut" class="muted">Pick a scene to start.</div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>0.804</b>container mAP50 on unseen scenes (95% CI 0.751–0.878; target 0.70)</div>
+      <div class="fact"><b>0.634</b>standing-water mAP50; the weakest class</div>
+      <div class="fact"><b>0.279</b>mAP50 on an outside dataset (MosquitoFusion): new kinds of scene are much harder</div>
+    </div>
+  </section>
+
+  <section data-panel="sound" aria-label="Wingbeat sound" hidden>
+    <div class="grid">
+      <div class="tray">
+        <h3>Test recordings</h3>
+        <div class="clips" id="clipList"></div>
+        <label class="drop" id="soundDrop" for="soundFile"><strong>Choose a recording</strong>or drop it here (WAV, MP3, M4A, OGG)<input type="file" id="soundFile" accept="audio/*,.wav,.mp3,.m4a,.ogg"></label>
+      </div>
+      <div class="bench">
+        <audio id="player" controls></audio>
+        <div id="soundOut" class="muted">Pick a recording to start.</div>
+        <div id="fuseOut"></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>95.6%</b>of mosquito windows detected on phones never seen in training</div>
+      <div class="fact"><b>14%</b>false alarms on everyday sounds (traffic, engines, rain; ESC-50 test fold)</div>
+      <div class="fact"><b>0.889 vs 0.584</b>genus balanced accuracy on known recording setups vs new phones (chance 0.333)</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4>About the samples</h4>
+      <p>Drawn at random from the project's test splits, wrong answers included. Each result shows the true label, the source and the credit.</p>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <p>MobileViT-S classifier and YOLOv8 detectors (Ultralytics, AGPL-3.0), wingbeat CNN, run with ONNX Runtime Web 1.17 (MIT). Results match the project's Python pipeline on every sample.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/ort/ort.min.js"></script>
+<script src="assets/js/demo.js?v=2"></script>
+</body>
+</html>
