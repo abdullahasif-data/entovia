@@ -1160,12 +1160,12 @@ audio {
   padding-top: 12px;
 }
 
-/* camera pop-up */
+/* camera and microphone pop-ups */
 .tray .btn {
   justify-content: center;
 }
 
-.camera {
+.popup {
   width: min(760px, 94vw);
   padding: 16px;
   border: 1px solid var(--line);
@@ -1174,11 +1174,11 @@ audio {
   color: var(--ink);
 }
 
-.camera::backdrop {
+.popup::backdrop {
   background: rgba(0, 0, 0, 0.6);
 }
 
-.camera video {
+.popup video {
   display: block;
   width: 100%;
   max-height: 62vh;
@@ -1187,13 +1187,29 @@ audio {
   background: #000;
 }
 
-.camera p {
+/* the bar that moves with the loudness */
+.level {
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.level i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--brand);
+  transition: width .1s;
+}
+
+.popup p {
   margin: 12px 0;
   font-size: 14px;
   color: var(--muted);
 }
 
-.camera-buttons {
+.popup-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

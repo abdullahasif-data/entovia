@@ -3,7 +3,7 @@
 // The path of one photo: a sample, an upload or the camera -> runPhoto -> findBoxes -> nameGenus -> showPhotoResult
 //
 // Other files: settings.js (labels, limits), models.js (download), image.js and sound.js (the model steps),
-// results.js (what is shown), camera.js (taking a photo).
+// results.js (what is shown), camera.js (taking a photo), microphone.js (recording a sound).
 
 let samples = null;   // the list in samples/samples.json
 let lastPhoto = null; // the last photo and sound answers, kept for the photo + sound panel
@@ -136,7 +136,7 @@ function soundButton(sample) {
   return `<span><b>${escapeHtml(sample.truth)}</b><em>${escapeHtml(sample.set)}</em></span>`;
 }
 
-// ---------- 3. the visitor's own files: choose, drop or take a photo ----------
+// ---------- 3. the visitor's own files: choose, drop, take a photo or record a sound ----------
 
 function setUpUpload(dropId, inputId, listId, run) {
   const drop = byId(dropId);
@@ -164,11 +164,12 @@ function setUpUpload(dropId, inputId, listId, run) {
   });
 }
 
-function setUpCameraButton(buttonId, listId, run) {
-  onClick(buttonId, () => openCamera(photo => {
+// `open` is openCamera or openMicrophone; `run` gets the new photo or recording
+function setUpLiveButton(buttonId, open, listId, run) {
+  onClick(buttonId, () => open(file => {
     unselectSamples(byId(listId));
     scrollToResult(listId);
-    run(photo);
+    run(file);
   }));
 }
 
@@ -207,8 +208,10 @@ async function startDemo() {
   setUpUpload("siteDrop", "siteFile", "siteThumbs", runSites);
   setUpUpload("soundDrop", "soundFile", "clipList", runSound);
   setUpCamera();
-  setUpCameraButton("photoCamera", "photoThumbs", runPhoto);
-  setUpCameraButton("siteCamera", "siteThumbs", runSites);
+  setUpMicrophone();
+  setUpLiveButton("photoCamera", openCamera, "photoThumbs", runPhoto);
+  setUpLiveButton("siteCamera", openCamera, "siteThumbs", runSites);
+  setUpLiveButton("soundMicrophone", openMicrophone, "clipList", runSound);
 
   showTab();
   window.addEventListener("hashchange", showTab);

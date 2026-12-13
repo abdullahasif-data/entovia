@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
-<script src="assets/js/theme.js?v=5"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=6">
+<script src="assets/js/theme.js?v=6"></script>
 </head>
 <body>
 
@@ -43,7 +43,7 @@
   <div class="wrap">
     <div>
       <h1>Live demo</h1>
-      <p>The models run inside this browser tab. Pick a test sample, choose your own file or take a photo; nothing is uploaded. The first run downloads about 52 MB once.</p>
+      <p>The models run inside this browser tab. Pick a test sample, choose your own file, or use the camera or microphone; nothing is uploaded. The first run downloads about 52 MB once.</p>
     </div>
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Loading the AI engine…</span><span class="bar"><i id="statusBar"></i></span></div>
   </div>
@@ -102,6 +102,7 @@
   <section data-panel="sound" aria-label="Wingbeat sound" hidden>
     <div class="grid">
       <div class="tray">
+        <button class="btn primary" type="button" id="soundMicrophone">Open microphone</button>
         <label class="drop" id="soundDrop" for="soundFile"><strong>Choose a recording</strong>or drop it here (WAV, MP3, M4A, OGG)<input type="file" id="soundFile" accept="audio/*,.wav,.mp3,.m4a,.ogg"></label>
         <h3>Or try a test recording</h3>
         <div class="clips" id="clipList"></div>
@@ -135,24 +136,35 @@
 </footer>
 
 <!-- Camera pop-up, shared by the photo and breeding-site tabs (assets/js/camera.js) -->
-<dialog class="camera" id="camera" aria-label="Camera">
+<dialog class="popup" id="camera" aria-label="Camera">
   <video id="cameraVideo" autoplay playsinline muted></video>
   <p id="cameraMessage" role="status"></p>
-  <div class="camera-buttons">
+  <div class="popup-buttons">
     <button class="btn primary" type="button" id="cameraTake" disabled>Take photo and analyze</button>
     <button class="btn ghost" type="button" id="cameraSwitch">Switch camera</button>
     <button class="btn ghost" type="button" id="cameraClose">Close</button>
   </div>
 </dialog>
 
+<!-- Microphone pop-up for the sound tab (assets/js/microphone.js) -->
+<dialog class="popup" id="microphone" aria-label="Microphone">
+  <div class="level"><i id="micLevel"></i></div>
+  <p id="micMessage" role="status"></p>
+  <div class="popup-buttons">
+    <button class="btn primary" type="button" id="micStop" disabled>Stop and analyze</button>
+    <button class="btn ghost" type="button" id="micClose">Close</button>
+  </div>
+</dialog>
+
 <!-- Scripts, in the order they depend on each other. After changing one, raise its ?v= number. -->
 <script src="vendor/ort/ort.min.js"></script>
-<script src="assets/js/settings.js?v=5"></script>
-<script src="assets/js/models.js?v=5"></script>
-<script src="assets/js/image.js?v=5"></script>
-<script src="assets/js/sound.js?v=5"></script>
-<script src="assets/js/results.js?v=5"></script>
-<script src="assets/js/camera.js?v=5"></script>
-<script src="assets/js/demo.js?v=5"></script>
+<script src="assets/js/settings.js?v=6"></script>
+<script src="assets/js/models.js?v=6"></script>
+<script src="assets/js/image.js?v=6"></script>
+<script src="assets/js/sound.js?v=6"></script>
+<script src="assets/js/results.js?v=6"></script>
+<script src="assets/js/camera.js?v=6"></script>
+<script src="assets/js/microphone.js?v=6"></script>
+<script src="assets/js/demo.js?v=6"></script>
 </body>
 </html>
