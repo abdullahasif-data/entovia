@@ -811,6 +811,17 @@ nav.tabs a {
   white-space: nowrap;
 }
 
+@media (max-width: 640px) {
+  nav.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: auto;
+  }
+  nav.tabs a {
+    text-align: center;
+  }
+}
+
 nav.tabs a:hover {
   color: var(--ink);
 }
@@ -982,7 +993,7 @@ nav.tabs a[aria-current="page"] {
   place-items: center;
 }
 
-.stage canvas {
+.stage canvas, .stage img {
   display: block;
   max-width: 100%;
   height: auto;
@@ -1151,13 +1162,8 @@ audio {
 #photoOut > * + *,
 #siteOut > * + *,
 #soundOut > * + *,
-.combined > * + * {
+#fusionOut > * + * {
   margin: 12px 0 0;
-}
-
-.combined {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
 }
 
 /* camera and microphone pop-ups */

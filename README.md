@@ -15,6 +15,7 @@ with ONNX Runtime Web. No server code: any static host works (Hostinger, GitHub 
 | `assets/js/results.js` | The text, tables and boxes of every answer |
 | `assets/js/camera.js` | Opens the camera and takes the photo |
 | `assets/js/microphone.js` | Opens the microphone and records a sound |
+| `assets/js/fusion.js` | The Fusion tab: one answer from a photo and a sound |
 | `assets/js/demo.js` | Connects buttons, samples and uploads to the models (start reading here) |
 | `assets/js/models.js`, `image.js`, `sound.js` | Download the models; the photo steps; the sound steps |
 | `models/` | ONNX models: genus classifier (20.7 MB), mosquito detector (13.0 MB), breeding-site detector (12.8 MB), wingbeat CNN (5.1 MB) |

@@ -3,11 +3,10 @@
 // The path of one photo: a sample, an upload or the camera -> runPhoto -> findBoxes -> nameGenus -> showPhotoResult
 //
 // Other files: settings.js (labels, limits), models.js (download), image.js and sound.js (the model steps),
+// fusion.js (photo and sound together),
 // results.js (what is shown), camera.js (taking a photo), microphone.js (recording a sound).
 
-let samples = null;   // the list in samples/samples.json
-let lastPhoto = null; // the last photo and sound answers, kept for the photo + sound panel
-let lastSound = null;
+let samples = null; // the list in samples/samples.json
 
 // ---------- 1. run a model on one file ----------
 // `sample` is the entry from samples.json, or undefined for the visitor's own file.
@@ -33,7 +32,6 @@ async function runPhoto(file, sample) {
     const whole = await nameGenus(classifier, photo);
 
     if (thisRun !== photoRun) return;
-    lastPhoto = { chances: whole.chances, name: sample ? sample.file : "your photo" };
     showPhotoResult(photo, mosquitoes, whole, performance.now() - start, sample);
   } catch (error) {
     showError("photoOut", error.message);
@@ -75,9 +73,7 @@ async function runSound(file, sample) {
     const start = performance.now();
     const heard = await listen(model, wave);
     if (thisRun !== soundRun) return;
-    lastSound = { average: heard.average, name: sample ? sample.file : "your recording" };
     showSoundResult(heard, seconds, performance.now() - start, sample);
-    showCombinedResult(lastPhoto, lastSound);
   } catch (error) {
     showError("soundOut", "Could not read this recording: " + error.message);
   }
@@ -92,6 +88,7 @@ function unselectSamples(list) {
 
 // On phones the result is below the samples and buttons, so scroll down to it
 function scrollToResult(listId) {
+  if (listId === "pairList" && !(fusionFiles.photo && fusionFiles.sound)) return; // the other half is still missing
   if (window.innerWidth <= 820) {
     byId(listId).closest(".grid").querySelector(".bench").scrollIntoView({ behavior: "smooth" });
   }
@@ -110,9 +107,9 @@ function addSampleButtons(listId, items, className, makeInside, run) {
     button.addEventListener("click", async event => {
       unselectSamples(list);
       button.setAttribute("aria-pressed", "true");
-      if (event.isTrusted) scrollToResult(listId); // only after a real tap, not when the page opens a sample itself
       const response = await fetch("samples/" + sample.file + SAMPLE_VERSION);
-      run(await response.blob(), sample);
+      await run(await response.blob(), sample);
+      if (event.isTrusted) scrollToResult(listId); // only after a real tap, not when the page opens a sample itself
     });
     list.appendChild(button);
   }
@@ -145,8 +142,8 @@ function setUpUpload(dropId, inputId, listId, run) {
   const useFile = file => {
     if (!file) return;
     unselectSamples(byId(listId));
-    scrollToResult(listId);
     run(file);
+    scrollToResult(listId);
   };
   input.addEventListener("change", () => {
     useFile(input.files[0]);
@@ -168,8 +165,8 @@ function setUpUpload(dropId, inputId, listId, run) {
 function setUpLiveButton(buttonId, open, listId, run) {
   onClick(buttonId, () => open(file => {
     unselectSamples(byId(listId));
-    scrollToResult(listId);
     run(file);
+    scrollToResult(listId);
   }));
 }
 
@@ -178,7 +175,7 @@ function setUpLiveButton(buttonId, open, listId, run) {
 const openedTabs = new Set();
 function showTab() {
   let name = location.hash.slice(1); // demo.html#sites -> "sites"
-  if (!["photo", "sites", "sound"].includes(name)) name = "photo";
+  if (!["photo", "sites", "sound", "fusion"].includes(name)) name = "photo";
   for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== name;
   for (const link of document.querySelectorAll("nav.tabs a")) {
     if (link.dataset.tab === name) link.setAttribute("aria-current", "page");
@@ -187,7 +184,7 @@ function showTab() {
   // The first time a tab opens, run one sample so it is never empty
   if (openedTabs.has(name)) return;
   openedTabs.add(name);
-  const listId = { photo: "photoThumbs", sites: "siteThumbs", sound: "clipList" }[name];
+  const listId = { photo: "photoThumbs", sites: "siteThumbs", sound: "clipList", fusion: "pairList" }[name];
   byId(listId).children[FIRST_SAMPLE[name]].click();
 }
 
@@ -203,15 +200,20 @@ async function startDemo() {
   addSampleButtons("photoThumbs", samples.photo, "thumb", photoButton, runPhoto);
   addSampleButtons("siteThumbs", samples.breeding, "thumb", photoButton, runSites);
   addSampleButtons("clipList", samples.audio, "clip", soundButton, runSound);
+  addSampleButtons("pairList", makeFusionPairs(), "clip", soundButton, runFusionPair);
 
   setUpUpload("photoDrop", "photoFile", "photoThumbs", runPhoto);
   setUpUpload("siteDrop", "siteFile", "siteThumbs", runSites);
   setUpUpload("soundDrop", "soundFile", "clipList", runSound);
+  setUpUpload("fusionPhotoDrop", "fusionPhotoFile", "pairList", photo => runFusion({ photo }));
+  setUpUpload("fusionSoundDrop", "fusionSoundFile", "pairList", sound => runFusion({ sound }));
   setUpCamera();
   setUpMicrophone();
   setUpLiveButton("photoCamera", openCamera, "photoThumbs", runPhoto);
   setUpLiveButton("siteCamera", openCamera, "siteThumbs", runSites);
   setUpLiveButton("soundMicrophone", openMicrophone, "clipList", runSound);
+  setUpLiveButton("fusionCamera", openCamera, "pairList", photo => runFusion({ photo }));
+  setUpLiveButton("fusionMicrophone", openMicrophone, "pairList", sound => runFusion({ sound }));
 
   showTab();
   window.addEventListener("hashchange", showTab);

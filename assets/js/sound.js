@@ -68,14 +68,3 @@ async function listen(model, wave) {
   }
   return result;
 }
-
-// Combine photo and sound: log(photo) + weight x log(sound). The weight shrinks when no mosquito was heard.
-// Same rule as ml/fusion/fuse.py.
-function combinePhotoAndSound(photoChances, soundAverage) {
-  const genusTotal = soundAverage[0] + soundAverage[1] + soundAverage[2];
-  const soundLogs = [0, 1, 2].map(i => Math.log(soundAverage[i] / genusTotal + 1e-9));
-  const soundChances = softmax(soundLogs, AUDIO_TEMPERATURE);
-  const weight = AUDIO_WEIGHT * (1 - soundAverage[3]);
-  const scores = [0, 1, 2].map(i => Math.log(photoChances[i] + 1e-9) + weight * Math.log(soundChances[i] + 1e-9));
-  return { genus: GENUS_NAMES[indexOfMax(scores)], soundChances };
-}

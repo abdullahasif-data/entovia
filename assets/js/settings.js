@@ -30,7 +30,16 @@ const MODELS = {
 };
 
 // The sample that opens first in each tab (0 = the first one)
-const FIRST_SAMPLE = { photo: 6, sites: 0, sound: 0 };
+const FIRST_SAMPLE = { photo: 6, sites: 0, sound: 0, fusion: 0 };
+
+// The test pairs of the Fusion tab: positions in the photo list and the audio list of samples.json (0 = the first one)
+const FUSION_PAIRS = [
+  { photo: 1, sound: 0, note: "Unsure photo, clear sound" },
+  { photo: 2, sound: 1, note: "Photo and sound agree" },
+  { photo: 4, sound: 2, note: "The sound model is wrong here" },
+  { photo: 0, sound: 4, note: "Sound from a new phone, also wrong" },
+  { photo: 5, sound: 3, note: "No mosquito in the recording" },
+];
 
 // Raise this number when a file in samples/ changes: browsers keep old copies for 30 days
 const SAMPLE_VERSION = "?v=2";

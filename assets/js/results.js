@@ -147,21 +147,59 @@ function showSoundResult(heard, seconds, milliseconds, sample) {
     ${sampleInfo(sample)}`;
 }
 
-// ---------- Photo + sound panel (under the sound result) ----------
-function showCombinedResult(lastPhoto, lastSound) {
-  if (!lastPhoto) {
-    byId("fuseOut").innerHTML = `<p class="muted">Run a photo too and this panel combines the two the way the app will.</p>`;
+// ---------- Fusion tab ----------
+
+// Show the chosen photo and recording, and which of the two is still missing
+function showFusionFiles(photo, sound) {
+  byId("fusionPhotoStep").textContent = photo ? "1. Photo ✓" : "1. Photo";
+  byId("fusionSoundStep").textContent = sound ? "2. Sound ✓" : "2. Sound";
+  byId("fusionStage").hidden = !photo;
+  byId("fusionPlayer").hidden = !sound;
+  if (photo) byId("fusionImage").src = URL.createObjectURL(photo);
+  if (sound) byId("fusionPlayer").src = URL.createObjectURL(sound);
+  byId("fusionOut").className = "muted";
+  byId("fusionOut").textContent = "Working…";
+}
+
+// One table row: name, then the chance of each genus; the largest one is coloured
+function fusionRow(name, chances) {
+  const best = indexOfMax(chances);
+  const cells = chances.map((chance, i) => `<td>${i === best ? chip(genusColour(GENUS_NAMES[i]), percent(chance)) : percent(chance)}</td>`);
+  return `<tr><td>${name}</td>${cells.join("")}</tr>`;
+}
+
+// photoAnswer or soundAnswer is null while the visitor has given only one of the two
+function showFusionResult(photoAnswer, soundAnswer, pair) {
+  byId("fusionOut").className = "";
+  if (!photoAnswer || !soundAnswer) {
+    const missing = photoAnswer ? "Now add a sound: choose a recording or open the microphone." : "Now add a photo: choose one or open the camera.";
+    byId("fusionOut").innerHTML = `<p class="big">One more step</p><p>${missing}</p>`;
     return;
   }
-  const combined = combinePhotoAndSound(lastPhoto.chances, lastSound.average);
-  const list = chances => chances.map((chance, i) => `${GENUS_NAMES[i]} ${percent(chance)}`).join(", ");
-  byId("fuseOut").innerHTML = `<div class="combined">
-    <h3>Photo + sound</h3>
-    <dl class="kv">
-      <dt>Photo</dt><dd>${escapeHtml(lastPhoto.name)}: ${list(lastPhoto.chances)}</dd>
-      <dt>Sound</dt><dd>${escapeHtml(lastSound.name)}: ${list(combined.soundChances)}</dd>
-      <dt>Combined</dt><dd>${chip(genusColour(combined.genus), combined.genus)}</dd>
-    </dl>
-    <p class="muted">Sound gets a small weight (0.25) because it fails on new phones. On simulated pairs this changes F1 by +2.5 points on known setups and -0.1 on new phones. Here the photo and the sound are from different insects; in the app they come from the same one.</p>
-  </div>`;
+
+  const combined = combinePhotoAndSound(photoAnswer.chances, soundAnswer.average);
+  const photoGenus = GENUS_NAMES[indexOfMax(photoAnswer.chances)];
+  const soundGenus = GENUS_NAMES[indexOfMax(combined.soundChances)];
+  let explanation = "The photo and the sound agree.";
+  if (soundAnswer.mosquitoWindows === 0) explanation = "No mosquito was heard, so the sound hardly counts and the photo decides.";
+  else if (photoGenus !== soundGenus && combined.genus === photoGenus) explanation = "The photo and the sound disagree. The photo wins, because it counts more.";
+  else if (photoGenus !== soundGenus) explanation = `The photo alone says ${photoGenus}, but it is not sure. The sound changed the answer.`;
+
+  byId("fusionOut").innerHTML = `
+    <div class="headline">
+      <span class="big">${combined.genus}</span>
+      <span class="muted">photo and sound together</span>
+    </div>
+    <p>${explanation}</p>
+    <div class="tablebox"><table>
+      <thead><tr><th></th><th>Aedes</th><th>Anopheles</th><th>Culex</th></tr></thead>
+      <tbody>
+        ${fusionRow("Photo", photoAnswer.chances)}
+        ${fusionRow("Sound", combined.soundChances)}
+        ${fusionRow("<b>Together</b>", combined.chances)}
+      </tbody>
+    </table></div>
+    <p class="muted">Use a photo of one mosquito and a recording of the same one. Fusion always names one of the three genera, even when there is no mosquito in the photo.</p>
+    ${pair ? `<p class="note">In this test pair the photo and the recording come from two different insects. No public dataset has both from the same one.</p>` : ""}
+    ${sampleInfo(pair)}`;
 }
