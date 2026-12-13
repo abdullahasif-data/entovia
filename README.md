@@ -8,7 +8,12 @@ with ONNX Runtime Web. No server code: any static host works (Hostinger, GitHub 
 
 | Folder | Contents |
 |---|---|
-| `assets/` | CSS, the demo script, icon and preview image |
+| `assets/css/site.css` | How both pages look; the colours are at the top |
+| `assets/js/settings.js` | Names, limits and colours of the demo |
+| `assets/js/results.js` | The text, tables and boxes of every answer |
+| `assets/js/camera.js` | Opens the camera and takes the photo |
+| `assets/js/demo.js` | Connects buttons, samples and uploads to the models (start reading here) |
+| `assets/js/models.js`, `image.js`, `sound.js` | Download the models; the photo steps; the sound steps |
 | `models/` | ONNX models: genus classifier (20.7 MB), mosquito detector (13.0 MB), breeding-site detector (12.8 MB), wingbeat CNN (5.1 MB) |
 | `vendor/ort/` | ONNX Runtime Web 1.17.3 (MIT), served locally so the demo needs no CDN |
 | `samples/` | Test-split photos and recordings with credits in `samples.json` |
@@ -24,7 +29,7 @@ then open http://localhost:8000.
 ## Deploy on Hostinger
 
 hPanel → Websites → Manage → Advanced → GIT: add this repository, branch `main`, install path empty (deploys to
-`public_html`). Click Deploy after each push. `.htaccess` sets the WebAssembly type and caching.
+`public_html`). `.htaccess` sets the WebAssembly type and caching.
 Without Git: upload the folder's contents to `public_html` with the File Manager.
 
 The site is live at https://entovia.site (domain bought on Hostinger and linked to this repository).
@@ -35,16 +40,23 @@ demo's answers drift from the Python pipeline (that photo: 7 boxes instead of 8)
 Check: in the browser console on the live site, `(await (await fetch('samples/count_mf_004.jpg',{cache:'no-store'})).arrayBuffer()).byteLength`
 must print 36147.
 
-Browsers keep sample files for 30 days (`.htaccess`), so visitors who loaded a wrong copy keep it. `demo.js` adds
-`SV = "?v=2"` to every sample URL: raise it whenever sample files change, together with the `demo.js?v=` number.
+Browsers keep sample files for 30 days (`.htaccess`), so visitors who loaded a wrong copy keep it. `SAMPLE_VERSION` in
+`settings.js` adds `?v=2` to every sample URL: raise it whenever a sample file changes.
+
+## Camera
+
+"Open camera" needs `https://` or `http://localhost` (a browser rule) and the visitor's permission. The photo goes to the
+same function as an uploaded file and is not sent anywhere.
 
 ## Updating
 
-1. Edit, check locally (above), commit and push.
-2. In hPanel → GIT, click Deploy.
-3. If you changed `assets/css/site.css` or `assets/js/demo.js`, raise the `?v=` number where the HTML files link
-   them, otherwise visitors' browsers keep the old copy.
-4. Open https://entovia.site/demo.html and wait for the status pill to say "Ready".
+1. Edit, then check locally (above).
+2. `git add -A`, `git commit -m "what changed"`, `git push`.
+3. If auto-deployment is on in hPanel → Websites → Dashboard → Advanced → Git, the site updates by itself; otherwise click Deploy there.
+4. Open https://entovia.site/demo.html, press Ctrl+F5 and wait for "Ready".
+
+`.htaccess` tells browsers to ask for the newest HTML, CSS and JS every time. If an old CSS or JS file still shows up,
+raise its `?v=` number in both HTML files. To undo a pushed change: `git revert --no-edit HEAD`, then `git push`.
 
 ## Licences
 

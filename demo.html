@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body>
 
+<!-- Top bar (the same on both pages) -->
 <div class="topbar">
   <div class="wrap">
     <a class="logo" href="./" aria-label="ENTOVIA AI home">
@@ -29,11 +30,12 @@
   </div>
 </div>
 
+<!-- Page title and loading status -->
 <div class="demo-head">
   <div class="wrap">
     <div>
-      <h1 style="font-size:clamp(30px,4vw,44px)">Live demo</h1>
-      <p>The models run inside this browser tab. Pick a test sample or choose your own file; nothing is uploaded. The first run downloads about 52 MB once.</p>
+      <h1>Live demo</h1>
+      <p>The models run inside this browser tab. Pick a test sample, choose your own file or take a photo; nothing is uploaded. The first run downloads about 52 MB once.</p>
     </div>
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Loading the AI engine…</span><span class="bar"><i id="statusBar"></i></span></div>
   </div>
@@ -46,11 +48,13 @@
     <a href="#sound" data-tab="sound">Wingbeat sound</a>
   </nav>
 
+  <!-- Tab 1: mosquito photo -->
   <section data-panel="photo" aria-label="Mosquito photo">
     <div class="grid">
       <div class="tray">
         <h3>Test photos (never used in training)</h3>
         <div class="thumbs" id="photoThumbs"></div>
+        <button class="btn primary" type="button" id="photoCamera">Open camera</button>
         <label class="drop" id="photoDrop" for="photoFile"><strong>Choose a photo</strong>or drop it here (JPG, PNG)<input type="file" id="photoFile" accept="image/*"></label>
       </div>
       <div class="bench">
@@ -65,11 +69,13 @@
     </div>
   </section>
 
+  <!-- Tab 2: breeding sites -->
   <section data-panel="sites" aria-label="Breeding sites" hidden>
     <div class="grid">
       <div class="tray">
         <h3>Test scenes (unseen places)</h3>
         <div class="thumbs" id="siteThumbs"></div>
+        <button class="btn primary" type="button" id="siteCamera">Open camera</button>
         <label class="drop" id="siteDrop" for="siteFile"><strong>Choose a photo</strong>or drop it here<input type="file" id="siteFile" accept="image/*"></label>
       </div>
       <div class="bench">
@@ -84,6 +90,7 @@
     </div>
   </section>
 
+  <!-- Tab 3: wingbeat sound -->
   <section data-panel="sound" aria-label="Wingbeat sound" hidden>
     <div class="grid">
       <div class="tray">
@@ -105,6 +112,7 @@
   </section>
 </main>
 
+<!-- Footer -->
 <footer class="site">
   <div class="wrap">
     <div>
@@ -118,7 +126,25 @@
   </div>
 </footer>
 
+<!-- Camera pop-up, shared by the photo and breeding-site tabs (assets/js/camera.js) -->
+<dialog class="camera" id="camera" aria-label="Camera">
+  <video id="cameraVideo" autoplay playsinline muted></video>
+  <p id="cameraMessage" role="status"></p>
+  <div class="camera-buttons">
+    <button class="btn primary" type="button" id="cameraTake" disabled>Take photo and analyze</button>
+    <button class="btn ghost" type="button" id="cameraSwitch">Switch camera</button>
+    <button class="btn ghost" type="button" id="cameraClose">Close</button>
+  </div>
+</dialog>
+
+<!-- Scripts, in the order they depend on each other. After changing one, raise its ?v= number. -->
 <script src="vendor/ort/ort.min.js"></script>
-<script src="assets/js/demo.js?v=3"></script>
+<script src="assets/js/settings.js?v=4"></script>
+<script src="assets/js/models.js?v=4"></script>
+<script src="assets/js/image.js?v=4"></script>
+<script src="assets/js/sound.js?v=4"></script>
+<script src="assets/js/results.js?v=4"></script>
+<script src="assets/js/camera.js?v=4"></script>
+<script src="assets/js/demo.js?v=4"></script>
 </body>
 </html>
