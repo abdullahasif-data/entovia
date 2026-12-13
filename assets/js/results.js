@@ -115,7 +115,7 @@ function showSiteResult(photo, sites, milliseconds, sample) {
 // ---------- Wingbeat sound tab ----------
 function showSoundResult(heard, seconds, milliseconds, sample) {
   const names = [...GENUS_NAMES, "none"];
-  const colours = [...GENUS_NAMES.map(genusColour), cssColour("line")];
+  const colours = [...GENUS_NAMES.map(genusColour), "var(--line)"];
 
   // One small stacked bar per window
   const bars = heard.windows.map((chances, w) => {

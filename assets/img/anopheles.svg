@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 -10 330 200" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <!-- legs on the far side -->
+  <g opacity=".5"><path d="M146 102 L98 72 L58 178 M162 104 L198 62 L206 178 M170 101 L238 60 L290 96 L338 66" stroke="#16302f" stroke-width="4"/></g>
+  <!-- body and wing, tilted: the resting pose of Anopheles -->
+  <g transform="rotate(-32 140 100)"><path d="M172 80 C205 74 262 82 300 100 C262 116 205 114 172 106 Z" fill="#16302f"/><ellipse cx="158" cy="88" rx="27" ry="21" fill="#16302f"/><circle cx="124" cy="98" r="12" fill="#16302f"/><path d="M116 106 L78 138" stroke="#16302f" stroke-width="5"/><path d="M116 92 Q96 82 80 90 M118 90 Q102 72 86 72" stroke="#16302f" stroke-width="2.5" fill="none"/><path d="M113 102 L80 128" stroke="#16302f" stroke-width="4"/><path d="M162 76 C206 44 292 56 318 82 C284 100 206 98 162 84 Z" fill="#dff3ef" fill-opacity=".72" stroke="#16302f" stroke-width="2"/><path d="M170 80 C214 66 268 68 312 82 M176 83 C220 80 260 82 296 89" stroke="#16302f" stroke-width="1.5" fill="none" opacity=".55"/><ellipse cx="206" cy="63" rx="10" ry="4.5" fill="#16302f"/><ellipse cx="238" cy="60" rx="10" ry="4.5" fill="#16302f"/><ellipse cx="270" cy="64" rx="10" ry="4.5" fill="#16302f"/><ellipse cx="297" cy="73" rx="10" ry="4.5" fill="#16302f"/></g>
+  <!-- legs on the near side -->
+  <path d="M150 104 L112 58 L84 178 M158 106 L176 46 L158 178 M167 103 L222 44 L268 112 L322 178" stroke="#16302f" stroke-width="5"/>
+</svg>

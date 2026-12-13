@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,8 +8,9 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
+<script src="assets/js/theme.js?v=5"></script>
 </head>
 <body>
 
@@ -27,6 +28,13 @@
       <a href="./#team">Team</a>
       <a class="btn primary" href="demo.html" aria-current="page">Live demo</a>
     </nav>
+    <!-- Light / dark button (assets/js/theme.js). Only one of the two labels is visible at a time. -->
+    <button class="theme-button" type="button" id="themeButton" onclick="switchTheme()" aria-label="Switch between light and dark mode">
+      <svg class="when-light" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 12.5A7.5 7.5 0 0 1 7.5 3a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg>
+      <span class="when-light">Dark</span>
+      <svg class="when-dark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2.1 2.1M14.3 14.3l2.1 2.1M3.6 16.4l2.1-2.1M14.3 5.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="when-dark">Light</span>
+    </button>
   </div>
 </div>
 
@@ -52,10 +60,10 @@
   <section data-panel="photo" aria-label="Mosquito photo">
     <div class="grid">
       <div class="tray">
-        <h3>Test photos (never used in training)</h3>
-        <div class="thumbs" id="photoThumbs"></div>
         <button class="btn primary" type="button" id="photoCamera">Open camera</button>
         <label class="drop" id="photoDrop" for="photoFile"><strong>Choose a photo</strong>or drop it here (JPG, PNG)<input type="file" id="photoFile" accept="image/*"></label>
+        <h3>Or try a test photo (never used in training)</h3>
+        <div class="thumbs" id="photoThumbs"></div>
       </div>
       <div class="bench">
         <div class="stage"><canvas id="photoCanvas" width="640" height="420" aria-label="Photo with detected mosquitoes"></canvas><div class="busy" id="photoBusy" hidden>Working…</div></div>
@@ -73,10 +81,10 @@
   <section data-panel="sites" aria-label="Breeding sites" hidden>
     <div class="grid">
       <div class="tray">
-        <h3>Test scenes (unseen places)</h3>
-        <div class="thumbs" id="siteThumbs"></div>
         <button class="btn primary" type="button" id="siteCamera">Open camera</button>
         <label class="drop" id="siteDrop" for="siteFile"><strong>Choose a photo</strong>or drop it here<input type="file" id="siteFile" accept="image/*"></label>
+        <h3>Or try a test scene (unseen places)</h3>
+        <div class="thumbs" id="siteThumbs"></div>
       </div>
       <div class="bench">
         <div class="stage"><canvas id="siteCanvas" width="640" height="420" aria-label="Scene with detected breeding sites"></canvas><div class="busy" id="siteBusy" hidden>Working…</div></div>
@@ -94,9 +102,9 @@
   <section data-panel="sound" aria-label="Wingbeat sound" hidden>
     <div class="grid">
       <div class="tray">
-        <h3>Test recordings</h3>
-        <div class="clips" id="clipList"></div>
         <label class="drop" id="soundDrop" for="soundFile"><strong>Choose a recording</strong>or drop it here (WAV, MP3, M4A, OGG)<input type="file" id="soundFile" accept="audio/*,.wav,.mp3,.m4a,.ogg"></label>
+        <h3>Or try a test recording</h3>
+        <div class="clips" id="clipList"></div>
       </div>
       <div class="bench">
         <audio id="player" controls></audio>
@@ -139,12 +147,12 @@
 
 <!-- Scripts, in the order they depend on each other. After changing one, raise its ?v= number. -->
 <script src="vendor/ort/ort.min.js"></script>
-<script src="assets/js/settings.js?v=4"></script>
-<script src="assets/js/models.js?v=4"></script>
-<script src="assets/js/image.js?v=4"></script>
-<script src="assets/js/sound.js?v=4"></script>
-<script src="assets/js/results.js?v=4"></script>
-<script src="assets/js/camera.js?v=4"></script>
-<script src="assets/js/demo.js?v=4"></script>
+<script src="assets/js/settings.js?v=5"></script>
+<script src="assets/js/models.js?v=5"></script>
+<script src="assets/js/image.js?v=5"></script>
+<script src="assets/js/sound.js?v=5"></script>
+<script src="assets/js/results.js?v=5"></script>
+<script src="assets/js/camera.js?v=5"></script>
+<script src="assets/js/demo.js?v=5"></script>
 </body>
 </html>

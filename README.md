@@ -8,7 +8,9 @@ with ONNX Runtime Web. No server code: any static host works (Hostinger, GitHub 
 
 | Folder | Contents |
 |---|---|
-| `assets/css/site.css` | How both pages look; the colours are at the top |
+| `assets/css/site.css` | How both pages look; the colours are at the top, one list for light mode and one for dark |
+| `assets/js/theme.js` | The light/dark button; `DEFAULT_THEME` is the mode a new visitor sees |
+| `assets/img/` | The three mosquito drawings |
 | `assets/js/settings.js` | Names, limits and colours of the demo |
 | `assets/js/results.js` | The text, tables and boxes of every answer |
 | `assets/js/camera.js` | Opens the camera and takes the photo |
@@ -52,7 +54,7 @@ same function as an uploaded file and is not sent anywhere.
 
 1. Edit, then check locally (above).
 2. `git add -A`, `git commit -m "what changed"`, `git push`.
-3. If auto-deployment is on in hPanel → Websites → Dashboard → Advanced → Git, the site updates by itself; otherwise click Deploy there.
+3. The site updates by itself (auto-deployment is on: 12 seconds when tested on 13 December 2026). If it ever does not, click Deploy in hPanel → Websites → Dashboard → Advanced → Git.
 4. Open https://entovia.site/demo.html, press Ctrl+F5 and wait for "Ready".
 
 `.htaccess` tells browsers to ask for the newest HTML, CSS and JS every time. If an old CSS or JS file still shows up,
