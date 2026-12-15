@@ -29,20 +29,17 @@ const MODELS = {
   audio: { file: "models/audio.onnx", mb: 5.1 },
 };
 
-// The sample that opens first in each tab (0 = the first one)
-const FIRST_SAMPLE = { photo: 6, sites: 0, sound: 0, fusion: 0 };
-
 // The test pairs of the Fusion tab: positions in the photo list and the audio list of samples.json (0 = the first one)
 const FUSION_PAIRS = [
-  { photo: 1, sound: 0, note: "Unsure photo, clear sound" },
-  { photo: 2, sound: 1, note: "Photo and sound agree" },
-  { photo: 4, sound: 2, note: "The sound model is wrong here" },
-  { photo: 0, sound: 4, note: "Sound from a new phone, also wrong" },
-  { photo: 5, sound: 3, note: "No mosquito in the recording" },
+  { photo: 0, sound: 0, note: "Aedes photo + Aedes sound" },
+  { photo: 2, sound: 1, note: "Anopheles photo + Anopheles sound" },
+  { photo: 4, sound: 2, note: "Culex photo + Culex sound" },
+  { photo: 3, sound: 4, note: "Sound from a phone never used in training" },
+  { photo: 5, sound: 3, note: "No mosquito in the recording: the photo decides" },
 ];
 
 // Raise this number when a file in samples/ changes: browsers keep old copies for 30 days
-const SAMPLE_VERSION = "?v=2";
+const SAMPLE_VERSION = "?v=3";
 
 // ---------- small helpers used by every file ----------
 
@@ -54,7 +51,9 @@ function byId(id) {
 // Run `action` when a button is clicked. If the button was removed from the page, nothing happens and nothing breaks.
 function onClick(id, action) {
   const button = byId(id);
-  if (button) button.addEventListener("click", action);
+  if (button) {
+    button.addEventListener("click", action);
+  }
 }
 
 // Read a colour from the top of site.css, for example cssColour("line")
@@ -74,20 +73,48 @@ function percent(value) {
 
 // Make text safe to place inside HTML
 function escapeHtml(text) {
-  const codes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-  return String(text).replace(/[&<>"]/g, letter => codes[letter]);
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 // Position of the largest number in a list
 function indexOfMax(list) {
-  return list.indexOf(Math.max(...list));
+  let best = 0;
+  for (let i = 1; i < list.length; i++) {
+    if (list[i] > list[best]) {
+      best = i;
+    }
+  }
+  return best;
+}
+
+// Add up all numbers in a list
+function sumOf(list) {
+  let total = 0;
+  for (let i = 0; i < list.length; i++) {
+    total += list[i];
+  }
+  return total;
 }
 
 // Turn raw model scores into probabilities that add up to 1
 function softmax(scores, temperature = 1) {
-  const scaled = scores.map(score => score / temperature);
+  const scaled = [];
+  for (let i = 0; i < scores.length; i++) {
+    scaled.push(scores[i] / temperature);
+  }
   const largest = Math.max(...scaled);
-  const powers = scaled.map(score => Math.exp(score - largest));
-  const total = powers.reduce((sum, power) => sum + power, 0);
-  return powers.map(power => power / total);
+  const powers = [];
+  for (let i = 0; i < scaled.length; i++) {
+    powers.push(Math.exp(scaled[i] - largest)); // minus the largest, so the numbers never get too big
+  }
+  const total = sumOf(powers);
+  const chances = [];
+  for (let i = 0; i < powers.length; i++) {
+    chances.push(powers[i] / total);
+  }
+  return chances;
 }

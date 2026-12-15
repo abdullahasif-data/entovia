@@ -1,16 +1,16 @@
 {
  "photo": [
   {
-   "file": "field_396446731_727038187.jpg",
-   "truth": "Aedes (Aedes japonicus)",
-   "set": "Classifier field test (iNaturalist)",
-   "credit": "(c) Central Mass. Mosquito Control Project, some rights reserved (CC BY-NC)"
-  },
-  {
-   "file": "field_399480166_732933265.jpg",
+   "file": "field_398382218_730801751.jpg",
    "truth": "Aedes (Aedes albopictus)",
    "set": "Classifier field test (iNaturalist)",
-   "credit": "(c) Magdalena Gaitzenauer, some rights reserved (CC BY-NC)"
+   "credit": "(c) annily, some rights reserved (CC BY-NC)"
+  },
+  {
+   "file": "field_406163779_746175119.jpg",
+   "truth": "Aedes (Aedes albopictus)",
+   "set": "Classifier field test (iNaturalist)",
+   "credit": "(c) Raeko Raeko, some rights reserved (CC BY-NC)"
   },
   {
    "file": "field_155192634_268230208.jpg",
@@ -25,25 +25,19 @@
    "credit": "(c) bgrunniens, some rights reserved (CC BY-NC)"
   },
   {
-   "file": "field_416326332_766716512.jpg",
-   "truth": "Culex (Culex quinquefasciatus)",
+   "file": "field_401992108_737901447.jpg",
+   "truth": "Culex (Culex pipiens)",
    "set": "Classifier field test (iNaturalist)",
-   "credit": "(c) Judith Songlhou, some rights reserved (CC BY-NC)"
+   "credit": "(c) Elizabeth Hasses, some rights reserved (CC BY-NC)"
   },
   {
-   "file": "field_145489766_249915375.jpg",
-   "truth": "Culex (Culex pipiens pallens)",
+   "file": "field_415106894_764303560.jpg",
+   "truth": "Culex (Culex pipiens)",
    "set": "Classifier field test (iNaturalist)",
-   "credit": "(c) onidiras-iNaturalist, some rights reserved (CC BY-NC)"
+   "credit": "(c) Martin Blindell, some rights reserved (CC BY-NC)"
   },
   {
-   "file": "count_mf_004.jpg",
-   "truth": "7 by hand count",
-   "set": "Detector count test",
-   "credit": "MosquitoFusion (Kaggle, MIT/CC BY)"
-  },
-  {
-   "file": "count_mf_051.jpg",
+   "file": "count_mf_011.jpg",
    "truth": "1 by hand count",
    "set": "Detector count test",
    "credit": "MosquitoFusion (Kaggle, MIT/CC BY)"
@@ -55,6 +49,12 @@
    "credit": "Detector crowded-photo test set (MAM)"
   },
   {
+   "file": "count_mf_031.jpg",
+   "truth": "3 by hand count",
+   "set": "Detector count test",
+   "credit": "MosquitoFusion (Kaggle, MIT/CC BY)"
+  },
+  {
    "file": "count_mam_train_09527.jpg",
    "truth": "5 by hand count",
    "set": "Detector count test",
@@ -63,8 +63,26 @@
  ],
  "breeding": [
   {
-   "file": "site_vistext_00185.jpg",
-   "truth": "1 bottle, 2 pot",
+   "file": "site_vistext_00496.jpg",
+   "truth": "2 bottle, 2 coconut",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00878.jpg",
+   "truth": "5 tire",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00983.jpg",
+   "truth": "2 pot",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_vistext_00169.jpg",
+   "truth": "1 bottle, 1 drain",
    "set": "Breeding test (unseen scenes)",
    "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
   },
@@ -85,6 +103,18 @@
    "truth": "2 drain",
    "set": "Breeding test (unseen scenes)",
    "credit": "VisText-Mosquito (Mendeley rtsfh7jh7p, CC BY 4.0)"
+  },
+  {
+   "file": "site_water_01928.jpg",
+   "truth": "1 water",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "Stagnant water and wet surface dataset (Kaggle, meraxes10, CC BY-SA)"
+  },
+  {
+   "file": "site_water_01967.jpg",
+   "truth": "2 water",
+   "set": "Breeding test (unseen scenes)",
+   "credit": "Stagnant water and wet surface dataset (Kaggle, meraxes10, CC BY-SA)"
   }
  ],
  "audio": [
@@ -101,10 +131,10 @@
    "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
   },
   {
-   "file": "wing_culex_ifakara_field_mic.wav",
+   "file": "wing_culex_oxford_field_mic.wav",
    "truth": "Culex",
-   "set": "Audio test, seen setup (ifakara_field_mic)",
-   "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
+   "set": "Audio test, seen setup (oxford_field_mic)",
+   "credit": "HumBugDB, zenodo 4904800 (CC BY 4.0)"
   },
   {
    "file": "wing_none_thai_field_mic.wav",
@@ -113,9 +143,9 @@
    "credit": "BioDCASE 2026 CD-MSC, zenodo 20478577 (CC BY 4.0)"
   },
   {
-   "file": "wing_aedes_abuzz_phone.wav",
-   "truth": "Aedes aegypti",
-   "set": "Unseen phone (Abuzz, never in training)",
+   "file": "wing_anopheles_abuzz_phone.wav",
+   "truth": "Anopheles (Anopheles gambiae)",
+   "set": "Unseen phone (Abuzz, Samsung, never in training)",
    "credit": "Abuzz, Mukundarajan et al. (CC0)"
   },
   {

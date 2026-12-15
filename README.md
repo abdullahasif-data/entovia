@@ -45,7 +45,7 @@ Check: in the browser console on the live site, `(await (await fetch('samples/co
 must print 36147.
 
 Browsers keep sample files for 30 days (`.htaccess`), so visitors who loaded a wrong copy keep it. `SAMPLE_VERSION` in
-`settings.js` adds `?v=2` to every sample URL: raise it whenever a sample file changes.
+`settings.js` adds `?v=3` to every sample URL: raise it whenever a sample file changes.
 
 ## Camera and microphone
 

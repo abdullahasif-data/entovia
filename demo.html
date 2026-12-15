@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
-<script src="assets/js/theme.js?v=7"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=8">
+<script src="assets/js/theme.js?v=8"></script>
 </head>
 <body>
 
@@ -43,7 +43,7 @@
   <div class="wrap">
     <div>
       <h1>Live demo</h1>
-      <p>The models run inside this browser tab. Pick a test sample, choose your own file, or use the camera or microphone; nothing is uploaded. The first run downloads about 52 MB once.</p>
+      <p>The models run inside this browser tab. Pick a test sample, choose your own file, or use the camera or microphone, then click Analyze. Nothing is uploaded. The first visit downloads about 52 MB once.</p>
     </div>
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Loading the AI engine…</span><span class="bar"><i id="statusBar"></i></span></div>
   </div>
@@ -68,7 +68,8 @@
       </div>
       <div class="bench">
         <div class="stage"><canvas id="photoCanvas" width="640" height="420" aria-label="Photo with detected mosquitoes"></canvas><div class="busy" id="photoBusy" hidden>Working…</div></div>
-        <div id="photoOut" class="muted">Pick a photo to start.</div>
+        <button class="btn primary analyze" type="button" id="photoAnalyze" disabled>Analyze</button>
+        <div id="photoOut" class="muted">Pick a photo, then click Analyze.</div>
       </div>
     </div>
     <div class="facts">
@@ -89,7 +90,8 @@
       </div>
       <div class="bench">
         <div class="stage"><canvas id="siteCanvas" width="640" height="420" aria-label="Scene with detected breeding sites"></canvas><div class="busy" id="siteBusy" hidden>Working…</div></div>
-        <div id="siteOut" class="muted">Pick a scene to start.</div>
+        <button class="btn primary analyze" type="button" id="siteAnalyze" disabled>Analyze</button>
+        <div id="siteOut" class="muted">Pick a scene, then click Analyze.</div>
       </div>
     </div>
     <div class="facts">
@@ -110,7 +112,8 @@
       </div>
       <div class="bench">
         <audio id="player" controls></audio>
-        <div id="soundOut" class="muted">Pick a recording to start.</div>
+        <button class="btn primary analyze" type="button" id="soundAnalyze" disabled>Analyze</button>
+        <div id="soundOut" class="muted">Pick a recording, then click Analyze.</div>
       </div>
     </div>
     <div class="facts">
@@ -134,9 +137,10 @@
         <div class="clips" id="pairList"></div>
       </div>
       <div class="bench">
-        <div class="stage" id="fusionStage"><img id="fusionImage" alt="The chosen photo"></div>
-        <audio id="fusionPlayer" controls></audio>
-        <div id="fusionOut" class="muted">Add a photo and a sound to start.</div>
+        <div class="stage" id="fusionStage" hidden><img id="fusionImage" alt="The chosen photo"></div>
+        <audio id="fusionPlayer" controls hidden></audio>
+        <button class="btn primary analyze" type="button" id="fusionAnalyze" disabled>Analyze</button>
+        <div id="fusionOut" class="muted">Add a photo and a sound, then click Analyze.</div>
       </div>
     </div>
     <div class="facts">
@@ -166,7 +170,7 @@
   <video id="cameraVideo" autoplay playsinline muted></video>
   <p id="cameraMessage" role="status"></p>
   <div class="popup-buttons">
-    <button class="btn primary" type="button" id="cameraTake" disabled>Take photo and analyze</button>
+    <button class="btn primary" type="button" id="cameraTake" disabled>Take photo</button>
     <button class="btn ghost" type="button" id="cameraSwitch">Switch camera</button>
     <button class="btn ghost" type="button" id="cameraClose">Close</button>
   </div>
@@ -177,21 +181,21 @@
   <div class="level"><i id="micLevel"></i></div>
   <p id="micMessage" role="status"></p>
   <div class="popup-buttons">
-    <button class="btn primary" type="button" id="micStop" disabled>Stop and analyze</button>
+    <button class="btn primary" type="button" id="micStop" disabled>Stop recording</button>
     <button class="btn ghost" type="button" id="micClose">Close</button>
   </div>
 </dialog>
 
 <!-- Scripts, in the order they depend on each other. After changing one, raise its ?v= number. -->
 <script src="vendor/ort/ort.min.js"></script>
-<script src="assets/js/settings.js?v=7"></script>
-<script src="assets/js/models.js?v=7"></script>
-<script src="assets/js/image.js?v=7"></script>
-<script src="assets/js/sound.js?v=7"></script>
-<script src="assets/js/fusion.js?v=7"></script>
-<script src="assets/js/results.js?v=7"></script>
-<script src="assets/js/camera.js?v=7"></script>
-<script src="assets/js/microphone.js?v=7"></script>
-<script src="assets/js/demo.js?v=7"></script>
+<script src="assets/js/settings.js?v=8"></script>
+<script src="assets/js/models.js?v=8"></script>
+<script src="assets/js/image.js?v=8"></script>
+<script src="assets/js/sound.js?v=8"></script>
+<script src="assets/js/fusion.js?v=8"></script>
+<script src="assets/js/results.js?v=8"></script>
+<script src="assets/js/camera.js?v=8"></script>
+<script src="assets/js/microphone.js?v=8"></script>
+<script src="assets/js/demo.js?v=8"></script>
 </body>
 </html>

@@ -1166,6 +1166,11 @@ audio {
   margin: 12px 0 0;
 }
 
+/* the Analyze button under each result picture */
+.bench .analyze {
+  justify-content: center;
+}
+
 /* camera and microphone pop-ups */
 .tray .btn {
   justify-content: center;

@@ -18,7 +18,7 @@ async function openPhoto(file) {
   const pen = canvas.getContext("2d", { willReadFrequently: true });
   pen.drawImage(bitmap, 0, 0);
   const pixels = pen.getImageData(0, 0, bitmap.width, bitmap.height).data;
-  return { bitmap, width: bitmap.width, height: bitmap.height, pixels };
+  return { bitmap: bitmap, width: bitmap.width, height: bitmap.height, pixels: pixels };
 }
 
 // ---------- resizing ----------
@@ -30,8 +30,14 @@ function openCVNeighbours(oldSize, newSize) {
     const position = (i + 0.5) * (oldSize / newSize) - 0.5;
     let first = Math.floor(position);
     let share = position - first;
-    if (first < 0) { first = 0; share = 0; }
-    if (first >= oldSize - 1) { first = oldSize - 1; share = 0; }
+    if (first < 0) {
+      first = 0;
+      share = 0;
+    }
+    if (first >= oldSize - 1) {
+      first = oldSize - 1;
+      share = 0;
+    }
     list.push({
       first: first,
       second: Math.min(first + 1, oldSize - 1),
@@ -42,6 +48,18 @@ function openCVNeighbours(oldSize, newSize) {
   return list;
 }
 
+// One row of the photo, made narrower: mixes two neighbouring pixels for every new pixel
+function blendRow(photo, y, columns, newWidth, output) {
+  for (let x = 0; x < newWidth; x++) {
+    const column = columns[x];
+    const left = (y * photo.width + column.first) * 4;
+    const right = (y * photo.width + column.second) * 4;
+    for (let colour = 0; colour < 3; colour++) {
+      output[x * 3 + colour] = photo.pixels[left + colour] * column.firstWeight + photo.pixels[right + colour] * column.secondWeight;
+    }
+  }
+}
+
 // Used before the detectors. Returns red, green, blue per pixel.
 function resizeLikeOpenCV(photo, newWidth, newHeight) {
   const columns = openCVNeighbours(photo.width, newWidth);
@@ -50,21 +68,10 @@ function resizeLikeOpenCV(photo, newWidth, newHeight) {
   const upper = new Int32Array(newWidth * 3);
   const lower = new Int32Array(newWidth * 3);
 
-  function blendColumns(y, output) {
-    for (let x = 0; x < newWidth; x++) {
-      const column = columns[x];
-      const left = (y * photo.width + column.first) * 4;
-      const right = (y * photo.width + column.second) * 4;
-      for (let colour = 0; colour < 3; colour++) {
-        output[x * 3 + colour] = photo.pixels[left + colour] * column.firstWeight + photo.pixels[right + colour] * column.secondWeight;
-      }
-    }
-  }
-
   for (let y = 0; y < newHeight; y++) {
     const row = rows[y];
-    blendColumns(row.first, upper);
-    blendColumns(row.second, lower);
+    blendRow(photo, row.first, columns, newWidth, upper);
+    blendRow(photo, row.second, columns, newWidth, lower);
     for (let i = 0; i < newWidth * 3; i++) {
       // OpenCV's own whole-number rounding
       const top = Math.floor(row.firstWeight * (upper[i] >> 4) / 65536);
@@ -89,8 +96,12 @@ function pillowWeights(oldSize, newSize, offset) {
     for (let old = start; old < end; old++) {
       weights.push(Math.max(0, 1 - Math.abs((old - centre + 0.5) / reach)));
     }
-    const total = weights.reduce((sum, weight) => sum + weight, 0);
-    list.push({ start: start + offset, weights: weights.map(weight => Math.trunc(0.5 + weight / total * PILLOW_ONE)) });
+    const total = sumOf(weights);
+    const wholeWeights = [];
+    for (let k = 0; k < weights.length; k++) {
+      wholeWeights.push(Math.trunc(0.5 + weights[k] / total * PILLOW_ONE));
+    }
+    list.push({ start: start + offset, weights: wholeWeights });
   }
   return list;
 }
@@ -111,7 +122,8 @@ function resizeLikePillow(photo, area, newWidth, newHeight) {
   const narrow = new Uint8Array((lastRow - firstRow) * newWidth * 3);
   for (let y = firstRow; y < lastRow; y++) {
     for (let x = 0; x < newWidth; x++) {
-      const { start, weights } = columns[x];
+      const start = columns[x].start;
+      const weights = columns[x].weights;
       for (let colour = 0; colour < 3; colour++) {
         let sum = half;
         for (let k = 0; k < weights.length; k++) {
@@ -125,7 +137,8 @@ function resizeLikePillow(photo, area, newWidth, newHeight) {
   // Step 2: make every column shorter
   const result = new Uint8Array(newWidth * newHeight * 3);
   for (let y = 0; y < newHeight; y++) {
-    const { start, weights } = rows[y];
+    const start = rows[y].start;
+    const weights = rows[y].weights;
     for (let i = 0; i < newWidth * 3; i++) {
       let sum = half;
       for (let k = 0; k < weights.length; k++) {
@@ -158,7 +171,7 @@ function makeDetectorInput(photo, size) {
       }
     }
   }
-  return { numbers, scale, left, top };
+  return { numbers: numbers, scale: scale, left: left, top: top };
 }
 
 // How much two boxes overlap: 0 = not at all, 1 = the same box
@@ -173,53 +186,87 @@ function overlap(a, b) {
 
 // The detector often boxes one object several times. Keep only the best box of each ("non-maximum suppression").
 function removeDuplicates(boxes) {
-  boxes.sort((a, b) => b.score - a.score);
+  boxes.sort(function (a, b) {
+    return b.score - a.score; // best score first
+  });
   const kept = [];
   for (const box of boxes) {
-    const isCopy = kept.some(other => other.kind === box.kind && overlap(other, box) > 0.5);
-    if (!isCopy && kept.length < 300) kept.push(box);
+    let isCopy = false;
+    for (const other of kept) {
+      if (other.kind === box.kind && overlap(other, box) > 0.5) {
+        isCopy = true;
+      }
+    }
+    if (!isCopy && kept.length < 300) {
+      kept.push(box);
+    }
   }
   return kept;
 }
 
-// Returns [{ score, kind, box: [left, top, right, bottom] }] with the corners as fractions of the photo (0 to 1)
+// A position in the model's square -> a fraction (0 to 1) of the photo. Undoes the shrinking and the grey border.
+function toPhoto(value, border, scale, length) {
+  const inPhoto = (value - border) / scale;
+  return Math.max(0, Math.min(length, inPhoto)) / length;
+}
+
+// Returns a list of { score, kind, box: [left, top, right, bottom] } with the corners as fractions of the photo (0 to 1)
 async function findBoxes(model, photo, size, limit) {
   const input = makeDetectorInput(photo, size);
   const output = await runModel(model, input.numbers, [1, 3, size, size]);
 
   // The output is a table: one column per possible box. Rows: centre x, centre y, width, height, then a score per kind.
-  const [, rowCount, columnCount] = output.dims;
-  const cell = (row, column) => output.data[row * columnCount + column];
+  const rowCount = output.dims[1];
+  const columnCount = output.dims[2];
+  const table = output.data;
   const found = [];
   for (let i = 0; i < columnCount; i++) {
-    let score = 0, kind = 0;
+    // the kind with the highest score
+    let score = 0;
+    let kind = 0;
     for (let k = 0; k < rowCount - 4; k++) {
-      if (cell(4 + k, i) > score) { score = cell(4 + k, i); kind = k; }
+      const value = table[(4 + k) * columnCount + i];
+      if (value > score) {
+        score = value;
+        kind = k;
+      }
     }
-    if (score < limit) continue;
-    const x = cell(0, i), y = cell(1, i), width = cell(2, i), height = cell(3, i);
-    found.push({ score, kind, x1: x - width / 2, y1: y - height / 2, x2: x + width / 2, y2: y + height / 2 });
+    if (score < limit) {
+      continue;
+    }
+    const x = table[0 * columnCount + i];
+    const y = table[1 * columnCount + i];
+    const width = table[2 * columnCount + i];
+    const height = table[3 * columnCount + i];
+    found.push({ score: score, kind: kind, x1: x - width / 2, y1: y - height / 2, x2: x + width / 2, y2: y + height / 2 });
   }
 
-  // Undo the shrinking and the grey border
-  const toPhoto = (value, border, length) => Math.max(0, Math.min(length, (value - border) / input.scale)) / length;
-  return removeDuplicates(found).map(b => ({
-    score: b.score,
-    kind: b.kind,
-    box: [
-      toPhoto(b.x1, input.left, photo.width), toPhoto(b.y1, input.top, photo.height),
-      toPhoto(b.x2, input.left, photo.width), toPhoto(b.y2, input.top, photo.height),
-    ],
-  }));
+  const result = [];
+  for (const b of removeDuplicates(found)) {
+    result.push({
+      score: b.score,
+      kind: b.kind,
+      box: [
+        toPhoto(b.x1, input.left, input.scale, photo.width),
+        toPhoto(b.y1, input.top, input.scale, photo.height),
+        toPhoto(b.x2, input.left, input.scale, photo.width),
+        toPhoto(b.y2, input.top, input.scale, photo.height),
+      ],
+    });
+  }
+  return result;
 }
 
 // ---------- the genus classifier (MobileViT-S) ----------
 
 // A square around one box, 15% bigger on each side so legs and wings stay in. Same as crop_box in ml/classifier/data.py.
 function squareAround(photo, box) {
-  const x1 = box[0] * photo.width, y1 = box[1] * photo.height;
-  const x2 = box[2] * photo.width, y2 = box[3] * photo.height;
-  const centreX = (x1 + x2) / 2, centreY = (y1 + y2) / 2;
+  const x1 = box[0] * photo.width;
+  const y1 = box[1] * photo.height;
+  const x2 = box[2] * photo.width;
+  const y2 = box[3] * photo.height;
+  const centreX = (x1 + x2) / 2;
+  const centreY = (y1 + y2) / 2;
   const half = Math.max(x2 - x1, y2 - y1) * (0.5 + 0.15);
   const left = Math.trunc(Math.max(0, centreX - half));
   const top = Math.trunc(Math.max(0, centreY - half));
@@ -229,7 +276,10 @@ function squareAround(photo, box) {
 }
 
 // Name the genus in one area of the photo (or in the whole photo when no area is given)
-async function nameGenus(model, photo, area = { x: 0, y: 0, width: photo.width, height: photo.height }) {
+async function nameGenus(model, photo, area) {
+  if (area === undefined) {
+    area = { x: 0, y: 0, width: photo.width, height: photo.height };
+  }
   const size = CLASSIFIER_SIZE;
   const small = resizeLikePillow(photo, area, size, size);
   const numbers = new Float32Array(3 * size * size);
@@ -241,9 +291,9 @@ async function nameGenus(model, photo, area = { x: 0, y: 0, width: photo.width, 
   const output = await runModel(model, numbers, [1, 3, size, size]);
   const chances = softmax(Array.from(output.data), PHOTO_TEMPERATURE);
   const best = indexOfMax(chances);
-  return {
-    genus: chances[best] >= UNSURE_LIMIT ? GENUS_NAMES[best] : "unsure",
-    confidence: chances[best],
-    chances: chances,
-  };
+  let genus = GENUS_NAMES[best];
+  if (chances[best] < UNSURE_LIMIT) {
+    genus = "unsure";
+  }
+  return { genus: genus, confidence: chances[best], chances: chances };
 }
